@@ -1,0 +1,425 @@
+
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+.app{display:flex;height:100vh;min-height:720px;background:var(--color-background-tertiary);font-family:var(--font-sans)}
+.sidebar{width:210px;min-width:210px;background:var(--color-background-primary);border-right:0.5px solid var(--color-border-tertiary);display:flex;flex-direction:column}
+.logo{padding:16px;border-bottom:0.5px solid var(--color-border-tertiary);display:flex;align-items:center;gap:10px}
+.logo-icon{width:32px;height:32px;background:#1D9E75;border-radius:8px;display:flex;align-items:center;justify-content:center;color:#fff;font-size:16px}
+.logo-text{font-size:14px;font-weight:500;color:var(--color-text-primary)}
+.logo-sub{font-size:11px;color:var(--color-text-secondary)}
+.user-card{margin:12px;background:#EEEDFE;border-radius:var(--border-radius-lg);padding:12px}
+.u-avatar{width:36px;height:36px;border-radius:50%;background:#7F77DD;display:flex;align-items:center;justify-content:center;color:#fff;font-size:13px;font-weight:500;margin-bottom:8px}
+.u-name{font-size:13px;font-weight:500;color:#3C3489}
+.u-id{font-size:11px;color:#534AB7;margin-bottom:8px}
+.wallet-bal{font-size:18px;font-weight:500;color:#26215C}
+.wallet-lbl{font-size:10px;color:#534AB7;text-transform:uppercase;letter-spacing:.6px}
+.nav{flex:1;padding:8px}
+.nav-item{display:flex;align-items:center;gap:10px;padding:8px 10px;border-radius:var(--border-radius-md);cursor:pointer;font-size:13px;color:var(--color-text-secondary);margin-bottom:2px}
+.nav-item:hover{background:var(--color-background-secondary);color:var(--color-text-primary)}
+.nav-item.active{background:#E1F5EE;color:#0F6E56}
+.nav-item i{font-size:16px}
+.main{flex:1;overflow-y:auto;display:flex;flex-direction:column}
+.topbar{background:var(--color-background-primary);border-bottom:0.5px solid var(--color-border-tertiary);padding:11px 20px;display:flex;align-items:center;justify-content:space-between}
+.topbar-title{font-size:15px;font-weight:500;color:var(--color-text-primary)}
+.topbar-right{display:flex;align-items:center;gap:10px}
+.topbar-btn{display:flex;align-items:center;gap:6px;padding:6px 12px;border:0.5px solid var(--color-border-secondary);border-radius:var(--border-radius-md);font-size:13px;color:var(--color-text-secondary);cursor:pointer;background:transparent}
+.topbar-btn:hover{background:var(--color-background-secondary)}
+.content{flex:1;padding:18px 20px}
+.section{display:none}
+.section.active{display:block}
+
+.metric-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-bottom:16px}
+.mc{background:var(--color-background-secondary);border-radius:var(--border-radius-md);padding:12px 14px}
+.mc-lbl{font-size:11px;color:var(--color-text-secondary);margin-bottom:5px;display:flex;align-items:center;gap:5px}
+.mc-val{font-size:20px;font-weight:500;color:var(--color-text-primary)}
+.mc-sub{font-size:11px;margin-top:3px}
+.up{color:var(--color-text-success)}
+.down{color:var(--color-text-danger)}
+
+.card{background:var(--color-background-primary);border:0.5px solid var(--color-border-tertiary);border-radius:var(--border-radius-lg);padding:14px 16px;margin-bottom:14px}
+.card-header{display:flex;align-items:center;justify-content:space-between;margin-bottom:12px}
+.card-title{font-size:14px;font-weight:500;color:var(--color-text-primary)}
+.card-act{font-size:12px;color:#0F6E56;cursor:pointer}
+.two-col{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-bottom:14px}
+
+table{width:100%;border-collapse:collapse;font-size:13px}
+th{text-align:left;font-size:11px;font-weight:500;color:var(--color-text-secondary);padding:5px 8px;border-bottom:0.5px solid var(--color-border-tertiary);text-transform:uppercase;letter-spacing:.5px}
+td{padding:8px 8px;border-bottom:0.5px solid var(--color-border-tertiary);color:var(--color-text-primary)}
+tr:last-child td{border-bottom:none}
+tr:hover td{background:var(--color-background-secondary)}
+.pill{display:inline-flex;padding:2px 8px;border-radius:20px;font-size:11px;font-weight:500}
+.s-win{background:#E1F5EE;color:#085041}
+.s-loss{background:#FCEBEB;color:#791F1F}
+.s-pending{background:#FAEEDA;color:#633806}
+.s-ok{background:#E1F5EE;color:#085041}
+.s-fail{background:#FCEBEB;color:#791F1F}
+
+.game-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-bottom:14px}
+.game-card{background:var(--color-background-primary);border:0.5px solid var(--color-border-tertiary);border-radius:var(--border-radius-lg);padding:14px;cursor:pointer;transition:border-color .15s}
+.game-card:hover{border-color:var(--color-border-primary)}
+.game-icon{width:40px;height:40px;border-radius:var(--border-radius-md);display:flex;align-items:center;justify-content:center;font-size:20px;margin-bottom:10px}
+.game-name{font-size:13px;font-weight:500;color:var(--color-text-primary);margin-bottom:3px}
+.game-time{font-size:11px;color:var(--color-text-secondary);margin-bottom:6px}
+.game-status{font-size:11px}
+.open{color:var(--color-text-success)}
+.closed{color:var(--color-text-danger)}
+
+.btn-primary{background:#1D9E75;color:#fff;border:none;padding:9px 18px;border-radius:var(--border-radius-md);font-size:13px;cursor:pointer;font-weight:500}
+.btn-primary:hover{background:#0F6E56}
+.btn-outline{background:transparent;color:#1D9E75;border:0.5px solid #1D9E75;padding:9px 18px;border-radius:var(--border-radius-md);font-size:13px;cursor:pointer;font-weight:500}
+
+.form-row{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:10px}
+.form-group{display:flex;flex-direction:column;gap:4px}
+label{font-size:12px;color:var(--color-text-secondary)}
+input,select{padding:7px 10px;border:0.5px solid var(--color-border-secondary);border-radius:var(--border-radius-md);font-size:13px;color:var(--color-text-primary);background:var(--color-background-primary);width:100%}
+
+.ref-box{background:#EEEDFE;border-radius:var(--border-radius-lg);padding:14px;margin-bottom:14px;display:flex;align-items:center;justify-content:space-between;gap:12px}
+.ref-code{font-size:20px;font-weight:500;color:#3C3489;letter-spacing:2px}
+.ref-copy{display:flex;align-items:center;gap:6px;padding:7px 12px;background:#7F77DD;color:#fff;border:none;border-radius:var(--border-radius-md);font-size:12px;cursor:pointer}
+
+.notif-item{display:flex;align-items:flex-start;gap:10px;padding:10px 0;border-bottom:0.5px solid var(--color-border-tertiary)}
+.notif-item:last-child{border-bottom:none}
+.notif-dot{width:8px;height:8px;border-radius:50%;margin-top:5px;flex-shrink:0}
+.nd-green{background:#1D9E75}
+.nd-amber{background:#BA7517}
+.nd-purple{background:#7F77DD}
+.nd-red{background:#E24B4A}
+.notif-title{font-size:13px;color:var(--color-text-primary);margin-bottom:2px}
+.notif-sub{font-size:11px;color:var(--color-text-secondary)}
+
+.bet-types{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin-bottom:12px}
+.bet-type{padding:8px;border:0.5px solid var(--color-border-secondary);border-radius:var(--border-radius-md);text-align:center;cursor:pointer;font-size:12px;color:var(--color-text-secondary)}
+.bet-type.selected,.bet-type:hover{background:#E1F5EE;border-color:#1D9E75;color:#0F6E56;font-weight:500}
+
+.result-row{display:flex;align-items:center;justify-content:space-between;padding:8px 0;border-bottom:0.5px solid var(--color-border-tertiary)}
+.result-row:last-child{border-bottom:none}
+.res-game{font-size:13px;color:var(--color-text-primary)}
+.res-nums{font-size:16px;font-weight:500;color:#7F77DD;letter-spacing:3px}
+.res-date{font-size:11px;color:var(--color-text-secondary)}
+</style>
+
+<h2 class="sr-only">Matka User Panel - Home, games, wallet, bets, referral, and notifications</h2>
+
+<div class="app">
+  <div class="sidebar">
+    <div class="logo">
+      <div class="logo-icon"><i class="ti ti-cards" aria-hidden="true"></i></div>
+      <div><div class="logo-text">BabajiMatka</div><div class="logo-sub">Player Portal</div></div>
+    </div>
+    <div class="user-card">
+      <div class="u-avatar">RK</div>
+      <div class="u-name">Rohit Kumar</div>
+      <div class="u-id">ID: #USR4821 · REF4821</div>
+      <div class="wallet-lbl">Wallet balance</div>
+      <div class="wallet-bal">₹12,450</div>
+    </div>
+    <nav class="nav">
+      <div class="nav-item active" onclick="show('home',this)"><i class="ti ti-home" aria-hidden="true"></i>Home</div>
+      <div class="nav-item" onclick="show('games',this)"><i class="ti ti-cards" aria-hidden="true"></i>Play Games</div>
+      <div class="nav-item" onclick="show('wallet',this)"><i class="ti ti-wallet" aria-hidden="true"></i>Wallet</div>
+      <div class="nav-item" onclick="show('mybets',this)"><i class="ti ti-report-money" aria-hidden="true"></i>My Bets</div>
+      <div class="nav-item" onclick="show('results',this)"><i class="ti ti-chart-bar" aria-hidden="true"></i>Results</div>
+      <div class="nav-item" onclick="show('referral',this)"><i class="ti ti-users" aria-hidden="true"></i>Refer &amp; Earn</div>
+      <div class="nav-item" onclick="show('notifs',this)"><i class="ti ti-bell" aria-hidden="true"></i>Notifications</div>
+      <div class="nav-item" onclick="show('profile',this)"><i class="ti ti-user" aria-hidden="true"></i>Profile</div>
+    </nav>
+    <div style="padding:12px;border-top:0.5px solid var(--color-border-tertiary)">
+      <div class="nav-item" style="color:var(--color-text-danger)"><i class="ti ti-logout" aria-hidden="true"></i>Logout</div>
+    </div>
+  </div>
+
+  <div class="main">
+    <div class="topbar">
+      <div class="topbar-title" id="page-title">Home</div>
+      <div class="topbar-right">
+        <div class="topbar-btn"><i class="ti ti-bell" style="font-size:14px" aria-hidden="true"></i>3</div>
+        <div class="topbar-btn" onclick="show('wallet',document.querySelector('[onclick*=wallet]'))"><i class="ti ti-plus" style="font-size:14px" aria-hidden="true"></i>Add Money</div>
+      </div>
+    </div>
+
+    <div class="content">
+
+      <!-- HOME -->
+      <div class="section active" id="sec-home">
+        <div class="metric-grid">
+          <div class="mc"><div class="mc-lbl"><i class="ti ti-wallet" style="font-size:13px"></i>Wallet</div><div class="mc-val">₹12,450</div><div class="mc-sub" style="color:var(--color-text-secondary)">Available balance</div></div>
+          <div class="mc"><div class="mc-lbl"><i class="ti ti-trophy" style="font-size:13px"></i>Total Winnings</div><div class="mc-val">₹34,800</div><div class="mc-sub up">+₹5,200 this week</div></div>
+          <div class="mc"><div class="mc-lbl"><i class="ti ti-gift" style="font-size:13px"></i>Referral Bonus</div><div class="mc-val">₹2,250</div><div class="mc-sub up">+₹50 today</div></div>
+        </div>
+
+        <div class="card">
+          <div class="card-header"><div class="card-title">Today's markets</div><div class="card-act" onclick="show('games',document.querySelector('[onclick*=games]'))">Play now</div></div>
+          <div class="game-grid">
+            <div class="game-card" onclick="show('games',document.querySelector('[onclick*=games]'))">
+              <div class="game-icon" style="background:#E1F5EE"><i class="ti ti-cards" style="color:#0F6E56;font-size:20px" aria-hidden="true"></i></div>
+              <div class="game-name">Kalyan Matka</div>
+              <div class="game-time">Open: 3:45 PM · Close: 5:45 PM</div>
+              <div class="game-status open"><i class="ti ti-circle-check" style="font-size:12px"></i> Open now</div>
+            </div>
+            <div class="game-card" onclick="show('games',document.querySelector('[onclick*=games]'))">
+              <div class="game-icon" style="background:#EEEDFE"><i class="ti ti-cards" style="color:#534AB7;font-size:20px" aria-hidden="true"></i></div>
+              <div class="game-name">Milan Day</div>
+              <div class="game-time">Open: 1:00 PM · Close: 2:00 PM</div>
+              <div class="game-status closed"><i class="ti ti-circle-x" style="font-size:12px"></i> Closed</div>
+            </div>
+            <div class="game-card" onclick="show('games',document.querySelector('[onclick*=games]'))">
+              <div class="game-icon" style="background:#FAEEDA"><i class="ti ti-cards" style="color:#633806;font-size:20px" aria-hidden="true"></i></div>
+              <div class="game-name">Rajdhani Night</div>
+              <div class="game-time">Open: 9:30 PM · Close: 11:30 PM</div>
+              <div class="game-status open"><i class="ti ti-circle-check" style="font-size:12px"></i> Open now</div>
+            </div>
+          </div>
+        </div>
+
+        <div class="two-col">
+          <div class="card">
+            <div class="card-header"><div class="card-title">Recent bets</div><div class="card-act" onclick="show('mybets',document.querySelector('[onclick*=mybets]'))">View all</div></div>
+            <table>
+              <tr><th>Game</th><th>Number</th><th>Amount</th><th>Result</th></tr>
+              <tr><td>Kalyan</td><td>458</td><td>₹200</td><td><span class="pill s-win">Win ₹1,800</span></td></tr>
+              <tr><td>Milan Day</td><td>72</td><td>₹100</td><td><span class="pill s-loss">Loss</span></td></tr>
+              <tr><td>Rajdhani</td><td>3</td><td>₹500</td><td><span class="pill s-pending">Pending</span></td></tr>
+            </table>
+          </div>
+          <div class="card">
+            <div class="card-header"><div class="card-title">Latest results</div><div class="card-act" onclick="show('results',document.querySelector('[onclick*=results]'))">All results</div></div>
+            <div class="result-row"><div><div class="res-game">Kalyan Matka</div><div class="res-date">Today, 5:45 PM</div></div><div class="res-nums">4 5 8</div></div>
+            <div class="result-row"><div><div class="res-game">Milan Day</div><div class="res-date">Today, 2:00 PM</div></div><div class="res-nums">7 2 9</div></div>
+            <div class="result-row"><div><div class="res-game">Rajdhani Night</div><div class="res-date">Yesterday</div></div><div class="res-nums">1 3 6</div></div>
+          </div>
+        </div>
+      </div>
+
+      <!-- GAMES / PLAY -->
+      <div class="section" id="sec-games">
+        <div class="card">
+          <div class="card-header"><div class="card-title">Choose a market</div></div>
+          <div class="game-grid">
+            <div class="game-card"><div class="game-icon" style="background:#E1F5EE"><i class="ti ti-cards" style="color:#0F6E56;font-size:20px" aria-hidden="true"></i></div><div class="game-name">Kalyan Matka</div><div class="game-time">Closes 5:45 PM</div><div class="game-status open">Open</div></div>
+            <div class="game-card"><div class="game-icon" style="background:#EEEDFE"><i class="ti ti-cards" style="color:#534AB7;font-size:20px" aria-hidden="true"></i></div><div class="game-name">Milan Day</div><div class="game-time">Closed today</div><div class="game-status closed">Closed</div></div>
+            <div class="game-card"><div class="game-icon" style="background:#FAEEDA"><i class="ti ti-cards" style="color:#633806;font-size:20px" aria-hidden="true"></i></div><div class="game-name">Rajdhani Night</div><div class="game-time">Opens 9:30 PM</div><div class="game-status open">Open</div></div>
+            <div class="game-card"><div class="game-icon" style="background:#E6F1FB"><i class="ti ti-cards" style="color:#185FA5;font-size:20px" aria-hidden="true"></i></div><div class="game-name">Time Bazar</div><div class="game-time">Closes 2:30 PM</div><div class="game-status closed">Closed</div></div>
+            <div class="game-card"><div class="game-icon" style="background:#FAECE7"><i class="ti ti-cards" style="color:#993C1D;font-size:20px" aria-hidden="true"></i></div><div class="game-name">Madhur Morning</div><div class="game-time">Closes 12:00 PM</div><div class="game-status open">Open</div></div>
+            <div class="game-card"><div class="game-icon" style="background:#EAF3DE"><i class="ti ti-cards" style="color:#3B6D11;font-size:20px" aria-hidden="true"></i></div><div class="game-name">Supreme Night</div><div class="game-time">Opens 9:00 PM</div><div class="game-status open">Open</div></div>
+          </div>
+        </div>
+        <div class="card">
+          <div class="card-header"><div class="card-title">Place your bet — Kalyan Matka</div></div>
+          <div style="margin-bottom:10px"><div style="font-size:12px;color:var(--color-text-secondary);margin-bottom:6px">Bet type</div>
+          <div class="bet-types">
+            <div class="bet-type selected" id="bt1" onclick="selectBet(this)">Single</div>
+            <div class="bet-type" id="bt2" onclick="selectBet(this)">Jodi</div>
+            <div class="bet-type" id="bt3" onclick="selectBet(this)">Single Panna</div>
+            <div class="bet-type" id="bt4" onclick="selectBet(this)">Double Panna</div>
+          </div></div>
+          <div class="form-row">
+            <div class="form-group"><label>Your number</label><input type="number" placeholder="Enter number (0–9)" id="bet-num" min="0" max="9"></div>
+            <div class="form-group"><label>Bet amount (₹)</label><input type="number" placeholder="Min ₹10" id="bet-amt" min="10"></div>
+          </div>
+          <div style="display:flex;align-items:center;justify-content:space-between;margin-top:4px">
+            <div style="font-size:12px;color:var(--color-text-secondary)">Potential win: <span id="pot-win" style="color:#1D9E75;font-weight:500">₹0</span></div>
+            <button class="btn-primary" onclick="placeBet()">Place Bet</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- WALLET -->
+      <div class="section" id="sec-wallet">
+        <div class="metric-grid">
+          <div class="mc"><div class="mc-lbl">Main balance</div><div class="mc-val">₹12,450</div></div>
+          <div class="mc"><div class="mc-lbl">Winning balance</div><div class="mc-val">₹34,800</div></div>
+          <div class="mc"><div class="mc-lbl">Bonus balance</div><div class="mc-val">₹2,250</div></div>
+        </div>
+        <div class="two-col">
+          <div class="card">
+            <div class="card-header"><div class="card-title">Add money</div></div>
+            <div style="display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-bottom:12px">
+              <div onclick="setAmt(500)" style="padding:8px;border:0.5px solid var(--color-border-secondary);border-radius:var(--border-radius-md);text-align:center;cursor:pointer;font-size:13px;color:var(--color-text-primary)">₹500</div>
+              <div onclick="setAmt(1000)" style="padding:8px;border:0.5px solid var(--color-border-secondary);border-radius:var(--border-radius-md);text-align:center;cursor:pointer;font-size:13px;color:var(--color-text-primary)">₹1,000</div>
+              <div onclick="setAmt(5000)" style="padding:8px;border:0.5px solid var(--color-border-secondary);border-radius:var(--border-radius-md);text-align:center;cursor:pointer;font-size:13px;color:var(--color-text-primary)">₹5,000</div>
+            </div>
+            <div class="form-group" style="margin-bottom:10px"><label>Amount (₹)</label><input type="number" id="dep-amt" placeholder="Enter amount" min="100"></div>
+            <div class="form-group" style="margin-bottom:12px"><label>Payment method</label><select><option>UPI</option><option>Net Banking</option><option>Debit Card</option><option>Credit Card</option></select></div>
+            <button class="btn-primary" style="width:100%">Proceed to Pay</button>
+          </div>
+          <div class="card">
+            <div class="card-header"><div class="card-title">Withdraw funds</div></div>
+            <div class="form-group" style="margin-bottom:10px"><label>Amount (₹)</label><input type="number" placeholder="Min ₹200" min="200"></div>
+            <div class="form-group" style="margin-bottom:10px"><label>Bank account</label><select><option>SBI ×××× 4412</option><option>HDFC ×××× 8821</option></select></div>
+            <div class="form-group" style="margin-bottom:12px"><label>UPI ID</label><input type="text" placeholder="yourname@upi"></div>
+            <button class="btn-outline" style="width:100%">Request Withdrawal</button>
+            <div style="font-size:11px;color:var(--color-text-secondary);margin-top:8px;text-align:center">Processing within 2 hours · Min ₹200 · Max ₹50,000</div>
+          </div>
+        </div>
+        <div class="card">
+          <div class="card-header"><div class="card-title">Transaction history</div></div>
+          <table>
+            <tr><th>Date</th><th>Type</th><th>Amount</th><th>Method</th><th>Status</th></tr>
+            <tr><td>14 Jun</td><td>Deposit</td><td style="color:#0F6E56">+₹5,000</td><td>Razorpay UPI</td><td><span class="pill s-ok">Success</span></td></tr>
+            <tr><td>13 Jun</td><td>Withdrawal</td><td style="color:#791F1F">-₹2,500</td><td>SBI IMPS</td><td><span class="pill s-ok">Success</span></td></tr>
+            <tr><td>12 Jun</td><td>Winnings</td><td style="color:#0F6E56">+₹1,800</td><td>Internal</td><td><span class="pill s-ok">Credited</span></td></tr>
+            <tr><td>11 Jun</td><td>Deposit</td><td style="color:#0F6E56">+₹1,000</td><td>PayU Card</td><td><span class="pill s-fail">Failed</span></td></tr>
+            <tr><td>10 Jun</td><td>Bonus</td><td style="color:#0F6E56">+₹50</td><td>Referral</td><td><span class="pill s-ok">Credited</span></td></tr>
+          </table>
+        </div>
+      </div>
+
+      <!-- MY BETS -->
+      <div class="section" id="sec-mybets">
+        <div class="metric-grid">
+          <div class="mc"><div class="mc-lbl">Total bets placed</div><div class="mc-val">247</div></div>
+          <div class="mc"><div class="mc-lbl">Total won</div><div class="mc-val">89</div><div class="mc-sub up">36% win rate</div></div>
+          <div class="mc"><div class="mc-lbl">Net profit</div><div class="mc-val" style="color:#0F6E56">+₹8,200</div></div>
+        </div>
+        <div class="card">
+          <div class="card-header"><div class="card-title">Bet history</div>
+            <div style="display:flex;gap:8px">
+              <select style="width:120px;font-size:12px"><option>All Games</option><option>Kalyan</option><option>Milan Day</option></select>
+              <select style="width:100px;font-size:12px"><option>All Results</option><option>Win</option><option>Loss</option><option>Pending</option></select>
+            </div>
+          </div>
+          <table>
+            <tr><th>Date</th><th>Game</th><th>Type</th><th>Number</th><th>Bet</th><th>Result</th><th>Winnings</th></tr>
+            <tr><td>14 Jun</td><td>Kalyan</td><td>Single</td><td>8</td><td>₹200</td><td><span class="pill s-win">Win</span></td><td style="color:#0F6E56">+₹1,800</td></tr>
+            <tr><td>14 Jun</td><td>Milan Day</td><td>Jodi</td><td>72</td><td>₹100</td><td><span class="pill s-loss">Loss</span></td><td style="color:#791F1F">-₹100</td></tr>
+            <tr><td>14 Jun</td><td>Rajdhani</td><td>Single</td><td>3</td><td>₹500</td><td><span class="pill s-pending">Pending</span></td><td>—</td></tr>
+            <tr><td>13 Jun</td><td>Kalyan</td><td>Single Panna</td><td>458</td><td>₹300</td><td><span class="pill s-win">Win</span></td><td style="color:#0F6E56">+₹4,200</td></tr>
+            <tr><td>13 Jun</td><td>Milan Day</td><td>Single</td><td>5</td><td>₹150</td><td><span class="pill s-loss">Loss</span></td><td style="color:#791F1F">-₹150</td></tr>
+            <tr><td>12 Jun</td><td>Rajdhani</td><td>Jodi</td><td>36</td><td>₹200</td><td><span class="pill s-win">Win</span></td><td style="color:#0F6E56">+₹1,800</td></tr>
+          </table>
+        </div>
+      </div>
+
+      <!-- RESULTS -->
+      <div class="section" id="sec-results">
+        <div class="card">
+          <div class="card-header"><div class="card-title">Live results — 14 June 2026</div><div style="font-size:12px;padding:4px 10px;background:#E1F5EE;color:#0F6E56;border-radius:20px">Live</div></div>
+          <div class="result-row"><div><div class="res-game">Kalyan Matka</div><div class="res-date">Open: 3:45 PM · Close: 5:45 PM</div></div><div class="res-nums">4 5 8</div></div>
+          <div class="result-row"><div><div class="res-game">Milan Day</div><div class="res-date">Open: 1:00 PM · Close: 2:00 PM</div></div><div class="res-nums">7 2 9</div></div>
+          <div class="result-row"><div><div class="res-game">Madhur Morning</div><div class="res-date">Open: 11:00 AM · Close: 12:00 PM</div></div><div class="res-nums">2 8 1</div></div>
+          <div class="result-row"><div><div class="res-game">Time Bazar</div><div class="res-date">Open: 1:30 PM · Close: 2:30 PM</div></div><div class="res-nums">6 1 4</div></div>
+          <div class="result-row" style="opacity:.5"><div><div class="res-game">Rajdhani Night</div><div class="res-date">Opens 9:30 PM tonight</div></div><div style="font-size:13px;color:var(--color-text-secondary)">Awaiting...</div></div>
+          <div class="result-row" style="opacity:.5"><div><div class="res-game">Supreme Night</div><div class="res-date">Opens 9:00 PM tonight</div></div><div style="font-size:13px;color:var(--color-text-secondary)">Awaiting...</div></div>
+        </div>
+        <div class="card">
+          <div class="card-header"><div class="card-title">Yesterday's results</div><div style="font-size:12px;color:var(--color-text-secondary)">13 June 2026</div></div>
+          <div class="result-row"><div><div class="res-game">Kalyan Matka</div></div><div class="res-nums">3 9 2</div></div>
+          <div class="result-row"><div><div class="res-game">Milan Day</div></div><div class="res-nums">5 4 8</div></div>
+          <div class="result-row"><div><div class="res-game">Rajdhani Night</div></div><div class="res-nums">1 3 6</div></div>
+          <div class="result-row"><div><div class="res-game">Supreme Night</div></div><div class="res-nums">7 0 5</div></div>
+        </div>
+      </div>
+
+      <!-- REFERRAL -->
+      <div class="section" id="sec-referral">
+        <div class="metric-grid">
+          <div class="mc"><div class="mc-lbl">Total referrals</div><div class="mc-val">94</div></div>
+          <div class="mc"><div class="mc-lbl">Bonus earned</div><div class="mc-val">₹4,500</div><div class="mc-sub up">+₹50 per referral</div></div>
+          <div class="mc"><div class="mc-lbl">This month</div><div class="mc-val">12</div><div class="mc-sub up">+₹600</div></div>
+        </div>
+        <div class="card">
+          <div class="card-header"><div class="card-title">Your referral code</div></div>
+          <div class="ref-box">
+            <div>
+              <div style="font-size:11px;color:#534AB7;margin-bottom:4px;text-transform:uppercase;letter-spacing:.6px">Your unique code</div>
+              <div class="ref-code">REF4821</div>
+              <div style="font-size:11px;color:#534AB7;margin-top:4px">Earn ₹50 for every friend who joins &amp; deposits</div>
+            </div>
+            <button class="ref-copy"><i class="ti ti-copy" style="font-size:14px" aria-hidden="true"></i>Copy code</button>
+          </div>
+          <div style="font-size:12px;color:var(--color-text-secondary);margin-bottom:14px">Share your link: <span style="color:#534AB7">https://app.babajimatka.online/ref/REF4821</span></div>
+          <div style="display:flex;gap:8px">
+            <button class="btn-primary" style="font-size:12px;padding:7px 14px"><i class="ti ti-brand-whatsapp" style="font-size:14px;margin-right:4px" aria-hidden="true"></i>Share on WhatsApp</button>
+            <button class="btn-outline" style="font-size:12px;padding:7px 14px"><i class="ti ti-share" style="font-size:14px;margin-right:4px" aria-hidden="true"></i>Share link</button>
+          </div>
+        </div>
+        <div class="card">
+          <div class="card-header"><div class="card-title">Referred friends</div></div>
+          <table>
+            <tr><th>Name</th><th>Joined</th><th>First Deposit</th><th>Status</th><th>Bonus</th></tr>
+            <tr><td>Vikas M.</td><td>12 Jun</td><td>₹500</td><td><span class="pill s-ok">Active</span></td><td style="color:#0F6E56">+₹50</td></tr>
+            <tr><td>Seema T.</td><td>10 Jun</td><td>₹1,000</td><td><span class="pill s-ok">Active</span></td><td style="color:#0F6E56">+₹50</td></tr>
+            <tr><td>Arun K.</td><td>8 Jun</td><td>—</td><td><span class="pill s-pending">Pending</span></td><td>—</td></tr>
+            <tr><td>Neha P.</td><td>5 Jun</td><td>₹200</td><td><span class="pill s-ok">Active</span></td><td style="color:#0F6E56">+₹50</td></tr>
+          </table>
+        </div>
+      </div>
+
+      <!-- NOTIFICATIONS -->
+      <div class="section" id="sec-notifs">
+        <div class="card">
+          <div class="card-header"><div class="card-title">Notifications</div><div class="card-act">Mark all read</div></div>
+          <div class="notif-item"><div class="notif-dot nd-green"></div><div><div class="notif-title">You won ₹1,800 on Kalyan Matka!</div><div class="notif-sub">Single bet on number 8 — Winnings credited to your wallet · 2 mins ago</div></div></div>
+          <div class="notif-item"><div class="notif-dot nd-purple"></div><div><div class="notif-title">New referral joined — Vikas M.</div><div class="notif-sub">₹50 referral bonus credited to your wallet · 1 hour ago</div></div></div>
+          <div class="notif-item"><div class="notif-dot nd-amber"></div><div><div class="notif-title">Kalyan Matka closes in 30 minutes</div><div class="notif-sub">Place your bets before 5:45 PM · 30 mins ago</div></div></div>
+          <div class="notif-item"><div class="notif-dot nd-green"></div><div><div class="notif-title">Deposit of ₹5,000 successful</div><div class="notif-sub">Via Razorpay UPI · Balance updated · Today 9:12 AM</div></div></div>
+          <div class="notif-item"><div class="notif-dot nd-red"></div><div><div class="notif-title">Withdrawal request under review</div><div class="notif-sub">₹2,500 withdrawal is being processed · Yesterday 4:30 PM</div></div></div>
+          <div class="notif-item"><div class="notif-dot nd-green"></div><div><div class="notif-title">Milan Day result declared: 7 2 9</div><div class="notif-sub">Check if your bet won · Yesterday 2:05 PM</div></div></div>
+        </div>
+      </div>
+
+      <!-- PROFILE -->
+      <div class="section" id="sec-profile">
+        <div class="two-col">
+          <div class="card">
+            <div class="card-header"><div class="card-title">Personal details</div><div class="card-act">Edit</div></div>
+            <div style="text-align:center;margin-bottom:16px">
+              <div style="width:56px;height:56px;border-radius:50%;background:#1D9E75;display:flex;align-items:center;justify-content:center;color:#fff;font-size:20px;font-weight:500;margin:0 auto 8px">RK</div>
+              <div style="font-size:14px;font-weight:500;color:var(--color-text-primary)">Rohit Kumar</div>
+              <div style="font-size:12px;color:var(--color-text-secondary)">Member since Jan 2024</div>
+            </div>
+            <div class="form-group" style="margin-bottom:10px"><label>Full name</label><input type="text" value="Rohit Kumar"></div>
+            <div class="form-group" style="margin-bottom:10px"><label>Mobile number</label><input type="text" value="+91 98765 43210"></div>
+            <div class="form-group" style="margin-bottom:12px"><label>Email</label><input type="email" value="rohit.k@gmail.com"></div>
+            <button class="btn-primary">Save Changes</button>
+          </div>
+          <div class="card">
+            <div class="card-header"><div class="card-title">Security</div></div>
+            <div class="form-group" style="margin-bottom:10px"><label>Current password</label><input type="password" placeholder="••••••••"></div>
+            <div class="form-group" style="margin-bottom:10px"><label>New password</label><input type="password" placeholder="••••••••"></div>
+            <div class="form-group" style="margin-bottom:12px"><label>Confirm new password</label><input type="password" placeholder="••••••••"></div>
+            <button class="btn-primary">Update Password</button>
+            <div style="margin-top:14px;padding-top:14px;border-top:0.5px solid var(--color-border-tertiary)">
+              <div style="font-size:13px;font-weight:500;color:var(--color-text-primary);margin-bottom:8px">KYC Verification</div>
+              <div style="display:flex;align-items:center;gap:8px;margin-bottom:8px"><span class="pill s-ok">Verified</span><span style="font-size:12px;color:var(--color-text-secondary)">Aadhaar linked · PAN verified</span></div>
+              <div style="font-size:12px;color:var(--color-text-secondary)">Bank: SBI ×××× 4412 · UPI: rohit@okicici</div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</div>
+
+<script>
+function show(id,el){
+  document.querySelectorAll('.section').forEach(s=>s.classList.remove('active'));
+  document.querySelectorAll('.nav-item').forEach(n=>n.classList.remove('active'));
+  document.getElementById('sec-'+id).classList.add('active');
+  if(el)el.classList.add('active');
+  const titles={home:'Home',games:'Play Games',wallet:'Wallet',mybets:'My Bets',results:'Results',referral:'Refer & Earn',notifs:'Notifications',profile:'Profile'};
+  document.getElementById('page-title').textContent=titles[id]||id;
+}
+function selectBet(el){
+  document.querySelectorAll('.bet-type').forEach(b=>b.classList.remove('selected'));
+  el.classList.add('selected');
+  updateWin();
+}
+function updateWin(){
+  const amt=parseInt(document.getElementById('bet-amt').value)||0;
+  const selected=document.querySelector('.bet-type.selected');
+  const multipliers={'Single':9,'Jodi':90,'Single Panna':140,'Double Panna':280};
+  const name=selected?selected.textContent:'Single';
+  const mult=multipliers[name]||9;
+  document.getElementById('pot-win').textContent='₹'+Math.round(amt*mult).toLocaleString('en-IN');
+}
+document.getElementById('bet-amt')&&document.getElementById('bet-amt').addEventListener('input',updateWin);
+function setAmt(v){const i=document.getElementById('dep-amt');if(i)i.value=v;}
+function placeBet(){
+  const num=document.getElementById('bet-num').value;
+  const amt=document.getElementById('bet-amt').value;
+  if(!num||!amt){return;}
+  alert('Bet placed! Number: '+num+' · Amount: ₹'+parseInt(amt).toLocaleString('en-IN'));
+}
+</script>

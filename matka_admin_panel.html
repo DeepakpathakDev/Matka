@@ -1,0 +1,364 @@
+
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:var(--font-sans)}
+.app{display:flex;height:100vh;min-height:700px;background:var(--color-background-tertiary)}
+.sidebar{width:220px;min-width:220px;background:var(--color-background-primary);border-right:0.5px solid var(--color-border-tertiary);display:flex;flex-direction:column;padding:0}
+.logo{padding:18px 16px;border-bottom:0.5px solid var(--color-border-tertiary);display:flex;align-items:center;gap:10px}
+.logo-icon{width:32px;height:32px;background:#7F77DD;border-radius:8px;display:flex;align-items:center;justify-content:center;color:#fff;font-size:16px}
+.logo-text{font-size:14px;font-weight:500;color:var(--color-text-primary)}
+.logo-sub{font-size:11px;color:var(--color-text-secondary)}
+.nav{flex:1;padding:12px 8px;overflow-y:auto}
+.nav-section{font-size:10px;font-weight:500;color:var(--color-text-tertiary);text-transform:uppercase;letter-spacing:.8px;padding:8px 8px 4px}
+.nav-item{display:flex;align-items:center;gap:10px;padding:8px 10px;border-radius:var(--border-radius-md);cursor:pointer;font-size:13px;color:var(--color-text-secondary);margin-bottom:2px;transition:background .15s}
+.nav-item:hover{background:var(--color-background-secondary);color:var(--color-text-primary)}
+.nav-item.active{background:#EEEDFE;color:#534AB7}
+.nav-item i{font-size:16px}
+.badge{margin-left:auto;background:#7F77DD;color:#fff;font-size:10px;padding:2px 6px;border-radius:20px}
+.main{flex:1;overflow-y:auto;display:flex;flex-direction:column}
+.topbar{background:var(--color-background-primary);border-bottom:0.5px solid var(--color-border-tertiary);padding:12px 24px;display:flex;align-items:center;justify-content:space-between}
+.topbar-title{font-size:15px;font-weight:500;color:var(--color-text-primary)}
+.topbar-right{display:flex;align-items:center;gap:12px}
+.topbar-btn{display:flex;align-items:center;gap:6px;padding:6px 12px;border:0.5px solid var(--color-border-secondary);border-radius:var(--border-radius-md);font-size:13px;color:var(--color-text-secondary);cursor:pointer;background:transparent}
+.topbar-btn:hover{background:var(--color-background-secondary)}
+.avatar{width:30px;height:30px;border-radius:50%;background:#7F77DD;display:flex;align-items:center;justify-content:center;color:#fff;font-size:12px;font-weight:500;cursor:pointer}
+.content{flex:1;padding:20px 24px}
+.section{display:none}
+.section.active{display:block}
+
+.metric-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin-bottom:20px}
+.metric-card{background:var(--color-background-secondary);border-radius:var(--border-radius-md);padding:14px 16px}
+.metric-label{font-size:12px;color:var(--color-text-secondary);margin-bottom:6px;display:flex;align-items:center;gap:6px}
+.metric-value{font-size:22px;font-weight:500;color:var(--color-text-primary)}
+.metric-change{font-size:11px;margin-top:4px}
+.up{color:var(--color-text-success)}
+.down{color:var(--color-text-danger)}
+
+.card{background:var(--color-background-primary);border:0.5px solid var(--color-border-tertiary);border-radius:var(--border-radius-lg);padding:16px 18px;margin-bottom:16px}
+.card-header{display:flex;align-items:center;justify-content:space-between;margin-bottom:14px}
+.card-title{font-size:14px;font-weight:500;color:var(--color-text-primary)}
+.card-action{font-size:12px;color:#534AB7;cursor:pointer}
+
+table{width:100%;border-collapse:collapse;font-size:13px}
+th{text-align:left;font-size:11px;font-weight:500;color:var(--color-text-secondary);padding:6px 10px;border-bottom:0.5px solid var(--color-border-tertiary);text-transform:uppercase;letter-spacing:.5px}
+td{padding:9px 10px;border-bottom:0.5px solid var(--color-border-tertiary);color:var(--color-text-primary)}
+tr:last-child td{border-bottom:none}
+tr:hover td{background:var(--color-background-secondary)}
+
+.status-pill{display:inline-flex;padding:3px 8px;border-radius:20px;font-size:11px;font-weight:500}
+.s-success{background:var(--color-background-success);color:var(--color-text-success)}
+.s-pending{background:var(--color-background-warning);color:var(--color-text-warning)}
+.s-failed{background:var(--color-background-danger);color:var(--color-text-danger)}
+
+.two-col{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-bottom:16px}
+
+.chart-bars{display:flex;align-items:flex-end;gap:6px;height:100px;padding-top:10px}
+.bar-wrap{flex:1;display:flex;flex-direction:column;align-items:center;gap:4px}
+.bar{border-radius:4px 4px 0 0;background:#7F77DD;width:100%;transition:height .3s}
+.bar-label{font-size:10px;color:var(--color-text-secondary)}
+
+.ref-row{display:flex;align-items:center;gap:10px;padding:8px 0;border-bottom:0.5px solid var(--color-border-tertiary)}
+.ref-row:last-child{border-bottom:none}
+.ref-avatar{width:28px;height:28px;border-radius:50%;background:#EEEDFE;display:flex;align-items:center;justify-content:center;font-size:11px;font-weight:500;color:#534AB7}
+.ref-name{flex:1;font-size:13px;color:var(--color-text-primary)}
+.ref-code{font-size:11px;color:var(--color-text-secondary)}
+.ref-earn{font-size:13px;font-weight:500;color:var(--color-text-success)}
+
+.form-row{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-bottom:12px}
+.form-group{display:flex;flex-direction:column;gap:5px}
+label{font-size:12px;color:var(--color-text-secondary)}
+input,select{padding:8px 10px;border:0.5px solid var(--color-border-secondary);border-radius:var(--border-radius-md);font-size:13px;color:var(--color-text-primary);background:var(--color-background-primary);width:100%}
+.btn-primary{background:#7F77DD;color:#fff;border:none;padding:9px 18px;border-radius:var(--border-radius-md);font-size:13px;cursor:pointer;font-weight:500}
+.btn-primary:hover{background:#534AB7}
+
+.security-item{display:flex;align-items:center;gap:12px;padding:10px 0;border-bottom:0.5px solid var(--color-border-tertiary)}
+.security-item:last-child{border-bottom:none}
+.sec-icon{width:36px;height:36px;border-radius:var(--border-radius-md);display:flex;align-items:center;justify-content:center;font-size:18px;flex-shrink:0}
+.sec-icon.ok{background:var(--color-background-success);color:var(--color-text-success)}
+.sec-icon.warn{background:var(--color-background-warning);color:var(--color-text-warning)}
+.sec-title{font-size:13px;font-weight:500;color:var(--color-text-primary)}
+.sec-desc{font-size:12px;color:var(--color-text-secondary)}
+.toggle{margin-left:auto;position:relative;width:36px;height:20px}
+.toggle input{opacity:0;width:0;height:0}
+.slider-tog{position:absolute;inset:0;border-radius:20px;background:var(--color-border-secondary);cursor:pointer;transition:.2s}
+.slider-tog::before{content:'';position:absolute;width:14px;height:14px;left:3px;top:3px;background:#fff;border-radius:50%;transition:.2s}
+.toggle input:checked+.slider-tog{background:#7F77DD}
+.toggle input:checked+.slider-tog::before{transform:translateX(16px)}
+
+.pg-card{background:var(--color-background-primary);border:0.5px solid var(--color-border-tertiary);border-radius:var(--border-radius-md);padding:12px 14px;display:flex;align-items:center;gap:12px;margin-bottom:10px}
+.pg-icon{width:40px;height:40px;border-radius:var(--border-radius-md);background:var(--color-background-secondary);display:flex;align-items:center;justify-content:center;font-size:20px}
+.pg-name{font-size:13px;font-weight:500;color:var(--color-text-primary)}
+.pg-sub{font-size:11px;color:var(--color-text-secondary)}
+.pg-toggle{margin-left:auto}
+.active-dot{width:8px;height:8px;border-radius:50%;background:#1D9E75;margin-right:4px;display:inline-block}
+.inactive-dot{width:8px;height:8px;border-radius:50%;background:var(--color-border-secondary);margin-right:4px;display:inline-block}
+</style>
+
+<h2 class="sr-only">Matka Admin Panel - Dashboard with payments, reports, referrals, and security</h2>
+
+<div class="app">
+  <div class="sidebar">
+    <div class="logo">
+      <div class="logo-icon"><i class="ti ti-cards" aria-hidden="true"></i></div>
+      <div><div class="logo-text">BabajiMatka</div><div class="logo-sub">Admin Panel</div></div>
+    </div>
+    <nav class="nav">
+      <div class="nav-section">Main</div>
+      <div class="nav-item active" onclick="show('dashboard',this)"><i class="ti ti-layout-dashboard" aria-hidden="true"></i>Dashboard</div>
+      <div class="nav-item" onclick="show('payments',this)"><i class="ti ti-credit-card" aria-hidden="true"></i>Payment Gateway</div>
+      <div class="nav-item" onclick="show('transactions',this)"><i class="ti ti-report-money" aria-hidden="true"></i>Transactions<span class="badge">24</span></div>
+      <div class="nav-item" onclick="show('referrals',this)"><i class="ti ti-users" aria-hidden="true"></i>Referral System</div>
+      <div class="nav-section">System</div>
+      <div class="nav-item" onclick="show('security',this)"><i class="ti ti-shield-lock" aria-hidden="true"></i>Security</div>
+      <div class="nav-item" onclick="show('tp',this)"><i class="ti ti-key" aria-hidden="true"></i>TP Login</div>
+      <div class="nav-item" onclick="show('settings',this)"><i class="ti ti-settings" aria-hidden="true"></i>Settings</div>
+    </nav>
+  </div>
+
+  <div class="main">
+    <div class="topbar">
+      <div class="topbar-title" id="page-title">Dashboard</div>
+      <div class="topbar-right">
+        <div class="topbar-btn"><i class="ti ti-bell" style="font-size:15px" aria-hidden="true"></i>3 alerts</div>
+        <div class="topbar-btn"><i class="ti ti-refresh" style="font-size:15px" aria-hidden="true"></i>Refresh</div>
+        <div class="avatar">AD</div>
+      </div>
+    </div>
+
+    <div class="content">
+
+      <!-- DASHBOARD -->
+      <div class="section active" id="sec-dashboard">
+        <div class="metric-grid">
+          <div class="metric-card">
+            <div class="metric-label"><i class="ti ti-currency-rupee" style="font-size:14px" aria-hidden="true"></i>Total Revenue</div>
+            <div class="metric-value">₹4,82,310</div>
+            <div class="metric-change up"><i class="ti ti-trending-up" style="font-size:12px"></i> +12.4% this week</div>
+          </div>
+          <div class="metric-card">
+            <div class="metric-label"><i class="ti ti-users" style="font-size:14px" aria-hidden="true"></i>Active Users</div>
+            <div class="metric-value">3,847</div>
+            <div class="metric-change up"><i class="ti ti-trending-up" style="font-size:12px"></i> +5.2% today</div>
+          </div>
+          <div class="metric-card">
+            <div class="metric-label"><i class="ti ti-arrows-exchange" style="font-size:14px" aria-hidden="true"></i>Transactions</div>
+            <div class="metric-value">1,209</div>
+            <div class="metric-change down"><i class="ti ti-trending-down" style="font-size:12px"></i> -2.1% today</div>
+          </div>
+          <div class="metric-card">
+            <div class="metric-label"><i class="ti ti-gift" style="font-size:14px" aria-hidden="true"></i>Referral Bonus</div>
+            <div class="metric-value">₹18,450</div>
+            <div class="metric-change up"><i class="ti ti-trending-up" style="font-size:12px"></i> +8.7% this week</div>
+          </div>
+        </div>
+
+        <div class="two-col">
+          <div class="card">
+            <div class="card-header"><div class="card-title">Weekly Revenue</div><div class="card-action">View report</div></div>
+            <div class="chart-bars" id="rev-chart"></div>
+            <div style="display:flex;gap:6px;margin-top:4px" id="rev-labels"></div>
+          </div>
+          <div class="card">
+            <div class="card-header"><div class="card-title">Recent Activity</div></div>
+            <div>
+              <div class="security-item"><div class="sec-icon ok"><i class="ti ti-check" aria-hidden="true"></i></div><div><div class="sec-title">Deposit ₹5,000</div><div class="sec-desc">User #4821 · 2 mins ago</div></div></div>
+              <div class="security-item"><div class="sec-icon ok"><i class="ti ti-check" aria-hidden="true"></i></div><div><div class="sec-title">Withdrawal ₹2,500</div><div class="sec-desc">User #3390 · 8 mins ago</div></div></div>
+              <div class="security-item"><div class="sec-icon warn"><i class="ti ti-alert-triangle" aria-hidden="true"></i></div><div><div class="sec-title">Failed payment</div><div class="sec-desc">User #2210 · 15 mins ago</div></div></div>
+              <div class="security-item"><div class="sec-icon ok"><i class="ti ti-check" aria-hidden="true"></i></div><div><div class="sec-title">New referral signup</div><div class="sec-desc">User #5012 via REF4821 · 22 mins ago</div></div></div>
+            </div>
+          </div>
+        </div>
+
+        <div class="card">
+          <div class="card-header"><div class="card-title">Recent Transactions</div><div class="card-action" onclick="show('transactions',document.querySelector('[onclick*=transactions]'))">View all</div></div>
+          <table>
+            <tr><th>Txn ID</th><th>User</th><th>Type</th><th>Amount</th><th>Status</th><th>Time</th></tr>
+            <tr><td>#TXN8821</td><td>Rohit K.</td><td>Deposit</td><td>₹5,000</td><td><span class="status-pill s-success">Success</span></td><td>2m ago</td></tr>
+            <tr><td>#TXN8820</td><td>Priya S.</td><td>Withdraw</td><td>₹2,500</td><td><span class="status-pill s-success">Success</span></td><td>8m ago</td></tr>
+            <tr><td>#TXN8819</td><td>Amit D.</td><td>Deposit</td><td>₹1,000</td><td><span class="status-pill s-failed">Failed</span></td><td>15m ago</td></tr>
+            <tr><td>#TXN8818</td><td>Sunita R.</td><td>Deposit</td><td>₹3,000</td><td><span class="status-pill s-pending">Pending</span></td><td>20m ago</td></tr>
+          </table>
+        </div>
+      </div>
+
+      <!-- PAYMENTS -->
+      <div class="section" id="sec-payments">
+        <div class="card">
+          <div class="card-header"><div class="card-title">Payment Gateways</div><button class="btn-primary" style="font-size:12px;padding:6px 12px">Add Gateway</button></div>
+          <div class="pg-card"><div class="pg-icon"><i class="ti ti-brand-razorpay" style="font-size:22px;color:#528FF0"></i></div><div><div class="pg-name">Razorpay</div><div class="pg-sub"><span class="active-dot"></span>Active · 2.0% fee · UPI, Cards, Netbanking</div></div><div class="pg-toggle"><label class="toggle"><input type="checkbox" checked onchange=""><span class="slider-tog"></span></label></div></div>
+          <div class="pg-card"><div class="pg-icon"><i class="ti ti-credit-card" style="font-size:22px;color:#00457C"></i></div><div><div class="pg-name">PayU</div><div class="pg-sub"><span class="active-dot"></span>Active · 1.8% fee · UPI, Cards</div></div><div class="pg-toggle"><label class="toggle"><input type="checkbox" checked><span class="slider-tog"></span></label></div></div>
+          <div class="pg-card"><div class="pg-icon"><i class="ti ti-building-bank" style="font-size:22px;color:var(--color-text-secondary)"></i></div><div><div class="pg-name">Cashfree</div><div class="pg-sub"><span class="inactive-dot"></span>Inactive · 1.9% fee · UPI, IMPS</div></div><div class="pg-toggle"><label class="toggle"><input type="checkbox"><span class="slider-tog"></span></label></div></div>
+          <div class="pg-card"><div class="pg-icon"><i class="ti ti-device-mobile" style="font-size:22px;color:#0F7C3D"></i></div><div><div class="pg-name">PhonePe Business</div><div class="pg-sub"><span class="inactive-dot"></span>Inactive · 1.5% fee · UPI only</div></div><div class="pg-toggle"><label class="toggle"><input type="checkbox"><span class="slider-tog"></span></label></div></div>
+        </div>
+        <div class="card">
+          <div class="card-header"><div class="card-title">Withdrawal Limits</div></div>
+          <div class="form-row">
+            <div class="form-group"><label>Minimum Withdrawal (₹)</label><input type="number" value="200"></div>
+            <div class="form-group"><label>Maximum Withdrawal (₹)</label><input type="number" value="50000"></div>
+            <div class="form-group"><label>Daily Limit per User (₹)</label><input type="number" value="100000"></div>
+            <div class="form-group"><label>Processing Time</label><select><option>Instant</option><option>Within 2 hours</option><option>24 hours</option></select></div>
+          </div>
+          <button class="btn-primary">Save Settings</button>
+        </div>
+      </div>
+
+      <!-- TRANSACTIONS -->
+      <div class="section" id="sec-transactions">
+        <div class="card" style="margin-bottom:12px">
+          <div style="display:flex;gap:10px;align-items:center;flex-wrap:wrap">
+            <input type="text" placeholder="Search by Txn ID or user..." style="width:220px">
+            <select style="width:130px"><option>All Types</option><option>Deposit</option><option>Withdraw</option><option>Bonus</option></select>
+            <select style="width:130px"><option>All Status</option><option>Success</option><option>Pending</option><option>Failed</option></select>
+            <input type="date" style="width:150px">
+            <button class="btn-primary">Filter</button>
+            <div class="topbar-btn" style="margin-left:auto"><i class="ti ti-download" style="font-size:14px"></i>Export CSV</div>
+          </div>
+        </div>
+        <div class="card">
+          <div class="card-header"><div class="card-title">Transaction Report</div><div class="card-action">24 records</div></div>
+          <table>
+            <tr><th>Txn ID</th><th>User</th><th>Phone</th><th>Type</th><th>Amount</th><th>Gateway</th><th>Status</th><th>Date</th></tr>
+            <tr><td>#TXN8821</td><td>Rohit K.</td><td>98××××1234</td><td>Deposit</td><td>₹5,000</td><td>Razorpay</td><td><span class="status-pill s-success">Success</span></td><td>14 Jun, 09:12</td></tr>
+            <tr><td>#TXN8820</td><td>Priya S.</td><td>97××××4321</td><td>Withdraw</td><td>₹2,500</td><td>PayU</td><td><span class="status-pill s-success">Success</span></td><td>14 Jun, 09:05</td></tr>
+            <tr><td>#TXN8819</td><td>Amit D.</td><td>91××××8876</td><td>Deposit</td><td>₹1,000</td><td>Razorpay</td><td><span class="status-pill s-failed">Failed</span></td><td>14 Jun, 08:58</td></tr>
+            <tr><td>#TXN8818</td><td>Sunita R.</td><td>90××××2211</td><td>Deposit</td><td>₹3,000</td><td>PayU</td><td><span class="status-pill s-pending">Pending</span></td><td>14 Jun, 08:45</td></tr>
+            <tr><td>#TXN8817</td><td>Raju M.</td><td>88××××9090</td><td>Bonus</td><td>₹500</td><td>Internal</td><td><span class="status-pill s-success">Success</span></td><td>14 Jun, 08:30</td></tr>
+            <tr><td>#TXN8816</td><td>Kavita P.</td><td>70××××5544</td><td>Withdraw</td><td>₹8,000</td><td>Razorpay</td><td><span class="status-pill s-success">Success</span></td><td>14 Jun, 08:10</td></tr>
+            <tr><td>#TXN8815</td><td>Deepak T.</td><td>99××××3311</td><td>Deposit</td><td>₹10,000</td><td>Cashfree</td><td><span class="status-pill s-pending">Pending</span></td><td>13 Jun, 23:50</td></tr>
+          </table>
+        </div>
+      </div>
+
+      <!-- REFERRALS -->
+      <div class="section" id="sec-referrals">
+        <div class="metric-grid" style="grid-template-columns:repeat(3,1fr)">
+          <div class="metric-card"><div class="metric-label">Total Referrals</div><div class="metric-value">842</div><div class="metric-change up">+34 this week</div></div>
+          <div class="metric-card"><div class="metric-label">Bonus Paid</div><div class="metric-value">₹18,450</div><div class="metric-change up">+₹2,100 today</div></div>
+          <div class="metric-card"><div class="metric-label">Avg. Earnings/Referrer</div><div class="metric-value">₹219</div><div class="metric-change up">Top: ₹4,500</div></div>
+        </div>
+        <div class="two-col">
+          <div class="card">
+            <div class="card-header"><div class="card-title">Referral Settings</div></div>
+            <div class="form-group" style="margin-bottom:12px"><label>Bonus per Referral (₹)</label><input type="number" value="50"></div>
+            <div class="form-group" style="margin-bottom:12px"><label>Referred User Bonus (₹)</label><input type="number" value="25"></div>
+            <div class="form-group" style="margin-bottom:12px"><label>Min Deposit to Unlock Bonus (₹)</label><input type="number" value="100"></div>
+            <div class="form-group" style="margin-bottom:14px"><label>Referral Levels</label><select><option>1 Level</option><option>2 Levels</option><option>3 Levels</option></select></div>
+            <button class="btn-primary">Update Settings</button>
+          </div>
+          <div class="card">
+            <div class="card-header"><div class="card-title">Top Referrers</div></div>
+            <div class="ref-row"><div class="ref-avatar">RK</div><div><div class="ref-name">Rohit Kumar</div><div class="ref-code">Code: REF4821 · 94 referrals</div></div><div class="ref-earn">₹4,500</div></div>
+            <div class="ref-row"><div class="ref-avatar">PS</div><div><div class="ref-name">Priya Sharma</div><div class="ref-code">Code: REF3390 · 67 referrals</div></div><div class="ref-earn">₹3,200</div></div>
+            <div class="ref-row"><div class="ref-avatar">AD</div><div><div class="ref-name">Amit Dubey</div><div class="ref-code">Code: REF2210 · 55 referrals</div></div><div class="ref-earn">₹2,600</div></div>
+            <div class="ref-row"><div class="ref-avatar">SR</div><div><div class="ref-name">Sunita Rawat</div><div class="ref-code">Code: REF5012 · 42 referrals</div></div><div class="ref-earn">₹2,000</div></div>
+            <div class="ref-row"><div class="ref-avatar">RM</div><div><div class="ref-name">Raju Mishra</div><div class="ref-code">Code: REF1199 · 38 referrals</div></div><div class="ref-earn">₹1,800</div></div>
+          </div>
+        </div>
+      </div>
+
+      <!-- SECURITY -->
+      <div class="section" id="sec-security">
+        <div class="two-col">
+          <div class="card">
+            <div class="card-header"><div class="card-title">Security Features</div></div>
+            <div class="security-item"><div class="sec-icon ok"><i class="ti ti-2fa" aria-hidden="true"></i></div><div><div class="sec-title">Two-factor authentication</div><div class="sec-desc">Require OTP for all admin logins</div></div><label class="toggle"><input type="checkbox" checked><span class="slider-tog"></span></label></div>
+            <div class="security-item"><div class="sec-icon ok"><i class="ti ti-device-mobile" aria-hidden="true"></i></div><div><div class="sec-title">OTP verification on withdraw</div><div class="sec-desc">SMS OTP before every withdrawal</div></div><label class="toggle"><input type="checkbox" checked><span class="slider-tog"></span></label></div>
+            <div class="security-item"><div class="sec-icon warn"><i class="ti ti-eye" aria-hidden="true"></i></div><div><div class="sec-title">Suspicious activity alerts</div><div class="sec-desc">Flag unusual login patterns</div></div><label class="toggle"><input type="checkbox" checked><span class="slider-tog"></span></label></div>
+            <div class="security-item"><div class="sec-icon ok"><i class="ti ti-lock" aria-hidden="true"></i></div><div><div class="sec-title">IP whitelist for admin</div><div class="sec-desc">Restrict panel to listed IPs only</div></div><label class="toggle"><input type="checkbox"><span class="slider-tog"></span></label></div>
+            <div class="security-item"><div class="sec-icon ok"><i class="ti ti-clock" aria-hidden="true"></i></div><div><div class="sec-title">Auto session timeout</div><div class="sec-desc">Logout after 30 mins inactivity</div></div><label class="toggle"><input type="checkbox" checked><span class="slider-tog"></span></label></div>
+          </div>
+          <div class="card">
+            <div class="card-header"><div class="card-title">Recent Login Attempts</div></div>
+            <table>
+              <tr><th>User</th><th>IP</th><th>Status</th><th>Time</th></tr>
+              <tr><td>Admin</td><td>103.xx.xx.21</td><td><span class="status-pill s-success">OK</span></td><td>09:12</td></tr>
+              <tr><td>TP User</td><td>182.xx.xx.44</td><td><span class="status-pill s-success">OK</span></td><td>08:55</td></tr>
+              <tr><td>Unknown</td><td>45.xx.xx.102</td><td><span class="status-pill s-failed">Blocked</span></td><td>07:30</td></tr>
+              <tr><td>Admin</td><td>103.xx.xx.21</td><td><span class="status-pill s-success">OK</span></td><td>06:10</td></tr>
+            </table>
+          </div>
+        </div>
+        <div class="card">
+          <div class="card-header"><div class="card-title">User Fraud Controls</div></div>
+          <div class="form-row">
+            <div class="form-group"><label>Max Failed Login Attempts</label><input type="number" value="5"></div>
+            <div class="form-group"><label>Account Lock Duration (minutes)</label><input type="number" value="30"></div>
+            <div class="form-group"><label>Withdraw Cooldown After Deposit (hours)</label><input type="number" value="2"></div>
+            <div class="form-group"><label>Blocked IP Range</label><input type="text" value="45.0.0.0/8"></div>
+          </div>
+          <button class="btn-primary">Apply Controls</button>
+        </div>
+      </div>
+
+      <!-- TP LOGIN -->
+      <div class="section" id="sec-tp">
+        <div class="two-col">
+          <div class="card">
+            <div class="card-header"><div class="card-title">TP User Management</div><button class="btn-primary" style="font-size:12px;padding:6px 12px">+ Add TP</button></div>
+            <table>
+              <tr><th>Name</th><th>Username</th><th>Role</th><th>Status</th><th>Action</th></tr>
+              <tr><td>Suresh TP</td><td>tp_suresh</td><td>Reseller</td><td><span class="status-pill s-success">Active</span></td><td style="color:#534AB7;cursor:pointer;font-size:12px">Edit</td></tr>
+              <tr><td>Manoj TP</td><td>tp_manoj</td><td>Sub-Admin</td><td><span class="status-pill s-success">Active</span></td><td style="color:#534AB7;cursor:pointer;font-size:12px">Edit</td></tr>
+              <tr><td>Vikas TP</td><td>tp_vikas</td><td>Reseller</td><td><span class="status-pill s-pending">Suspended</span></td><td style="color:#534AB7;cursor:pointer;font-size:12px">Edit</td></tr>
+            </table>
+          </div>
+          <div class="card">
+            <div class="card-header"><div class="card-title">Create TP Account</div></div>
+            <div class="form-group" style="margin-bottom:12px"><label>Full Name</label><input type="text" placeholder="Enter name"></div>
+            <div class="form-group" style="margin-bottom:12px"><label>Username</label><input type="text" placeholder="tp_username"></div>
+            <div class="form-group" style="margin-bottom:12px"><label>Password</label><input type="password" placeholder="••••••••"></div>
+            <div class="form-group" style="margin-bottom:12px"><label>Role</label><select><option>Reseller</option><option>Sub-Admin</option><option>Viewer</option></select></div>
+            <div class="form-group" style="margin-bottom:14px"><label>Commission (%)</label><input type="number" value="5"></div>
+            <button class="btn-primary">Create TP Account</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- SETTINGS -->
+      <div class="section" id="sec-settings">
+        <div class="card">
+          <div class="card-header"><div class="card-title">General Settings</div></div>
+          <div class="form-row">
+            <div class="form-group"><label>App Name</label><input type="text" value="BabajiMatka"></div>
+            <div class="form-group"><label>Support Email</label><input type="text" value="support@babajimatka.online"></div>
+            <div class="form-group"><label>Support Phone</label><input type="text" value="+91 98765 43210"></div>
+            <div class="form-group"><label>Timezone</label><select><option>IST (UTC+5:30)</option></select></div>
+          </div>
+          <div class="form-group" style="margin-bottom:14px"><label>Maintenance Mode</label>
+            <div style="display:flex;align-items:center;gap:10px;margin-top:6px"><label class="toggle"><input type="checkbox"><span class="slider-tog"></span></label><span style="font-size:13px;color:var(--color-text-secondary)">Disable site for users while you make changes</span></div>
+          </div>
+          <button class="btn-primary">Save Settings</button>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</div>
+
+<script>
+const days=['Mon','Tue','Wed','Thu','Fri','Sat','Sun'];
+const vals=[62000,81000,54000,95000,77000,110000,88000];
+const maxV=Math.max(...vals);
+const chart=document.getElementById('rev-chart');
+const labels=document.getElementById('rev-labels');
+days.forEach((d,i)=>{
+  const wrap=document.createElement('div');wrap.className='bar-wrap';
+  const bar=document.createElement('div');bar.className='bar';
+  const pct=Math.round(vals[i]/maxV*100);
+  bar.style.height=pct+'%';bar.title='₹'+vals[i].toLocaleString('en-IN');
+  wrap.appendChild(bar);chart.appendChild(wrap);
+  const lbl=document.createElement('div');lbl.className='bar-label';lbl.textContent=d;
+  labels.appendChild(lbl);
+  labels.style.display='flex';labels.style.justifyContent='space-around';
+  labels.style.width='100%';
+});
+
+function show(id,el){
+  document.querySelectorAll('.section').forEach(s=>s.classList.remove('active'));
+  document.querySelectorAll('.nav-item').forEach(n=>n.classList.remove('active'));
+  document.getElementById('sec-'+id).classList.add('active');
+  if(el)el.classList.add('active');
+  const titles={dashboard:'Dashboard',payments:'Payment Gateway',transactions:'Transaction Reports',referrals:'Referral System',security:'Security Features',tp:'TP Login Management',settings:'Settings'};
+  document.getElementById('page-title').textContent=titles[id]||id;
+}
+</script>
